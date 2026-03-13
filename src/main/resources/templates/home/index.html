@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+
+<head>
+    <title>Trang chủ</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        .product-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-left: 70px;
+        }
+
+        .product-card {
+            width: 200px;
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+            transition: 0.3s ease;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover; /* ⚡ luôn đều ảnh */
+            border-radius: 8px;
+            margin-bottom: 10px;
+
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-price {
+            font-size: 15px;
+            color: #c20000;
+            margin-bottom: 12px;
+        }
+
+        .product-actions a,
+        .product-actions button {
+            font-size: 14px;
+        }
+
+        .btn-cart {
+            margin-top: 8px;
+            width: 100%;
+            border: none;
+            padding: 8px;
+            background: #ff6a00;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-cart:hover {
+            background: #e65a00;
+        }
+        .product-h1{
+            text-align: center;
+            color: #dc3545;
+            font-size: 28px;
+            font-weight: 600;
+            font-family: 'Segoe UI', sans-serif;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+<img th:src="@{/images/banner.png}" style="width:100%; height:550px; object-fit:cover;">
+
+<div class="product-h1">
+    <h1>Danh sách sản phẩm</h1>
+</div>
+
+<div class="product-container">
+    <div th:each="p : ${items}" class="product-card">
+
+        <img th:src="@{'/images/' + ${p.image}}">
+
+        <div class="product-name" th:text="${p.name}"></div>
+
+        <div class="product-price">
+            Giá: <span th:text="${p.price}"></span>₫
+        </div>
+
+        <div class="product-actions">
+            <a th:href="@{'/product/detail/' + ${p.id}}">Xem chi tiết</a>
+
+            <form th:action="@{'/cart/add/' + ${p.id}}" method="post">
+                <button class="btn-cart">Thêm vào giỏ</button>
+            </form>
+        </div>
+
+    </div>
+
+
+</div>
+
+<footer style="
+    background:#222;
+    color:#fff;
+    padding: 40px 0;
+    font-family: 'Segoe UI', sans-serif;
+    margin-top:40px;
+">
+
+    <div style="
+        width: 90%;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    ">
+
+        <!-- Cột 1 -->
+        <div style="width: 250px; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px; font-size:20px; font-weight:600;">Về chúng tôi</h3>
+            <p style="line-height: 1.6;">
+                Shop bán hàng trực tuyến – uy tín – chất lượng.
+                Cập nhật sản phẩm mới liên tục.
+            </p>
+        </div>
+
+        <!-- Cột 2 -->
+        <div style="width: 250px; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px; font-size:20px; font-weight:600;">Liên hệ</h3>
+            <p>📍 123 Nguyễn Trãi, TP.HN</p>
+            <p>📞 09 668 072 11</p>
+            <p>✉ donamdep@shop.com</p>
+        </div>
+
+        <!-- Cột 3 -->
+        <div style="width: 250px; margin-bottom: 20px;">
+            <h3 style="margin-bottom: 15px; font-size:20px; font-weight:600;">Theo dõi chúng tôi</h3>
+            <p>
+                🌐 <a href="#" style="color:#0af;">NguyenHuyHoang</a><br>
+                📸 <a href="#" style="color:#0af;">DoNamDep</a><br>
+                🎬 <a href="#" style="color:#0af;">YouTube</a>
+            </p>
+        </div>
+
+    </div>
+
+    <div style="
+        text-align:center;
+        padding: 15px 0;
+        margin-top: 20px;
+        border-top: 1px solid #444;
+        font-size: 14px;
+    ">
+        © 2024 Web Shop - All rights reserved.
+    </div>
+
+</footer>
+
+</body>
+</html>

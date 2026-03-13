@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đặt hàng thành công</title>
+    <style>
+        .box {
+            width: 60%; margin: 50px auto;
+            background: #fff; padding: 30px;
+            border-radius: 10px; text-align:center;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #28a745; }
+        a { text-decoration:none; padding:10px 18px; background:#007bff; color:white; border-radius:6px; }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>Đặt hàng thành công!</h2>
+    <p>Mã đơn hàng: <b th:text="${order.id}"></b></p>
+    <p>Cảm ơn bạn đã mua hàng tại shop.</p>
+
+    <a href="/" >Về trang chủ</a>
+</div>
+
+</body>
+</html>

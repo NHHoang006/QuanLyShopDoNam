@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <title>Giỏ hàng</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f6f6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff5500;
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .cart-table th {
+            background: #ff6a00;
+            color: white;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        .cart-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-table img {
+            border-radius: 8px;
+        }
+
+        .qty-input {
+            width: 60px;
+            padding: 5px;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .btn-update {
+            background: #007bff;
+        }
+
+        .btn-update:hover {
+            background: #0065d1;
+        }
+
+        .btn-remove {
+            background: #dc3545;
+        }
+
+        .btn-remove:hover {
+            background: #b52a35;
+        }
+
+        .btn-clear {
+            background: #555;
+            margin-top: 15px;
+        }
+
+        .btn-clear:hover {
+            background: #333;
+        }
+
+        .total-box {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .btn-order {
+            background: #28a745;
+            padding: 10px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+        .btn-order:hover {
+            background: #1e7e34;
+        }
+
+    </style>
+</head>
+<body>
+
+<h2>🛒 Giỏ hàng của bạn</h2>
+
+<table class="cart-table">
+    <tr>
+        <th>Ảnh</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Số lượng</th>
+        <th>Tổng</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="item : ${@cartServiceImpl.items}">
+        <td><img th:src="@{'/images/' + ${item.product.image}}" width="80"></td>
+
+        <td th:text="${item.product.name}"></td>
+
+        <td>
+            <span th:text="${#numbers.formatDecimal(item.product.price, 0, 'COMMA', 0, 'POINT')}"></span> ₫
+        </td>
+
+        <td>
+            <form th:action="@{'/cart/update/' + ${item.product.id}}" method="post" style="display:flex; gap:5px; justify-content:center;">
+                <input class="qty-input" name="qty" th:value="${item.quantity}">
+                <button class="btn btn-update" type="submit">Cập nhật</button>
+            </form>
+        </td>
+
+        <td>
+            <span th:text="${#numbers.formatDecimal(item.amount, 0, 'COMMA', 0, 'POINT')}"></span> ₫
+        </td>
+
+        <td>
+            <form th:action="@{'/cart/remove/' + ${item.product.id}}" method="post">
+                <button class="btn btn-remove">Xóa</button>
+            </form>
+        </td>
+    </tr>
+
+</table>
+
+<form action="/cart/clear" method="post" style="text-align:center;">
+    <button class="btn btn-clear">Xóa toàn bộ giỏ hàng</button>
+</form>
+
+<div class="total-box">
+    Tổng cộng:
+    <span th:text="${#numbers.formatDecimal(@cartServiceImpl.total, 0, 'COMMA', 0, 'POINT')}"></span> ₫
+</div>
+
+<div style="text-align:right; margin-top:10px;">
+    <a href="/order/checkout">
+        <button class="btn btn-order">Đặt hàng</button>
+    </a>
+</div>
+
+</body>
+</html>
